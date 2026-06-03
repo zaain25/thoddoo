@@ -1,0 +1,1449 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Thoddoo Stay — Maldives Guesthouse</title>
+<meta name="description" content="Stay at the heart of Thoddoo island. Authentic Maldivian hospitality, house reef snorkelling, and unforgettable island life."/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+/* ─── RESET & BASE ───────────────────────────────────── */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:#f7f4ee;
+  color:#1c1c1a;
+  overflow-x:hidden;
+  cursor:default;
+}
+img,video{max-width:100%;display:block}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+
+/* ─── CSS VARIABLES ───────────────────────────────────── */
+:root{
+  --sand:#f7f4ee;
+  --sand-dark:#ede8df;
+  --ocean:#0b6e72;
+  --ocean-deep:#074a4d;
+  --ocean-light:#1a9e8f;
+  --coral:#c9614a;
+  --gold:#b8955a;
+  --text:#1c1c1a;
+  --text-mid:#5a5752;
+  --text-light:#9a9590;
+  --white:#ffffff;
+  --wa:#25D366;
+  --radius:4px;
+  --transition:0.35s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ─── TYPOGRAPHY ───────────────────────────────────────── */
+.serif{font-family:'Cormorant Garamond',Georgia,serif}
+h1,h2,h3{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;line-height:1.15}
+h1{font-size:clamp(3rem,7vw,5.5rem)}
+h2{font-size:clamp(2rem,4vw,3.2rem)}
+h3{font-size:clamp(1.3rem,2.5vw,1.8rem)}
+
+/* ─── NAV ─────────────────────────────────────────────── */
+#nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:20px 48px;
+  transition:var(--transition);
+}
+#nav.scrolled{
+  background:rgba(247,244,238,0.96);
+  backdrop-filter:blur(12px);
+  padding:14px 48px;
+  border-bottom:1px solid rgba(28,28,26,0.08);
+}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.5rem;font-weight:500;
+  letter-spacing:0.04em;
+  color:var(--white);
+  transition:color var(--transition);
+}
+#nav.scrolled .nav-logo{color:var(--text)}
+.nav-links{display:flex;gap:32px;align-items:center}
+.nav-links a{
+  font-size:0.8rem;letter-spacing:0.12em;text-transform:uppercase;
+  color:rgba(255,255,255,0.85);
+  transition:color var(--transition);
+}
+#nav.scrolled .nav-links a{color:var(--text-mid)}
+.nav-links a:hover{color:var(--white)}
+#nav.scrolled .nav-links a:hover{color:var(--ocean)}
+.nav-wa{
+  display:flex;align-items:center;gap:8px;
+  background:var(--wa);
+  color:var(--white)!important;
+  padding:8px 20px;border-radius:24px;
+  font-size:0.8rem!important;letter-spacing:0.08em!important;
+  font-weight:500;
+  transition:background var(--transition),transform var(--transition)!important;
+  text-transform:none!important;
+}
+.nav-wa:hover{background:#1da851;transform:translateY(-1px)!important}
+.nav-wa svg{width:16px;height:16px;flex-shrink:0}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px}
+.hamburger span{width:24px;height:1.5px;background:var(--white);transition:var(--transition);display:block}
+#nav.scrolled .hamburger span{background:var(--text)}
+
+/* ─── HERO ─────────────────────────────────────────────── */
+#hero{
+  position:relative;height:100vh;min-height:600px;
+  display:flex;align-items:flex-end;
+  overflow:hidden;
+}
+.hero-media{
+  position:absolute;inset:0;
+  background:linear-gradient(160deg,#0b4a4d 0%,#0b6e72 45%,#1a9e8f 100%);
+}
+.hero-media img,.hero-media video{
+  width:100%;height:100%;object-fit:cover;
+  position:absolute;inset:0;
+  transition:opacity 1.2s ease;
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(
+    to bottom,
+    rgba(0,0,0,0.15) 0%,
+    rgba(0,0,0,0.05) 40%,
+    rgba(0,0,0,0.5) 80%,
+    rgba(0,0,0,0.72) 100%
+  );
+}
+.hero-content{
+  position:relative;z-index:2;
+  padding:0 48px 64px;
+  max-width:900px;
+}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:0.75rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:rgba(255,255,255,0.75);
+  margin-bottom:20px;
+}
+.hero-eyebrow::before{
+  content:'';width:32px;height:1px;background:rgba(255,255,255,0.5);
+}
+.hero-content h1{
+  color:var(--white);
+  font-weight:400;
+  margin-bottom:20px;
+  font-style:italic;
+}
+.hero-content h1 em{font-style:normal;color:#a8ddd9}
+.hero-sub{
+  font-size:1rem;color:rgba(255,255,255,0.8);
+  max-width:480px;line-height:1.7;margin-bottom:36px;
+  font-weight:300;
+}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn-primary{
+  display:inline-flex;align-items:center;gap:10px;
+  background:var(--wa);color:var(--white);
+  padding:14px 28px;border-radius:2px;
+  font-size:0.85rem;font-weight:500;letter-spacing:0.06em;
+  transition:background var(--transition),transform var(--transition);
+}
+.btn-primary:hover{background:#1da851;transform:translateY(-2px)}
+.btn-primary svg{width:18px;height:18px}
+.btn-ghost{
+  display:inline-flex;align-items:center;gap:8px;
+  border:1px solid rgba(255,255,255,0.4);
+  color:var(--white);padding:14px 28px;border-radius:2px;
+  font-size:0.85rem;letter-spacing:0.06em;
+  transition:all var(--transition);
+}
+.btn-ghost:hover{background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.7)}
+.hero-scroll{
+  position:absolute;bottom:32px;right:48px;z-index:2;
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+}
+.hero-scroll span{
+  font-size:0.65rem;letter-spacing:0.2em;text-transform:uppercase;
+  color:rgba(255,255,255,0.5);writing-mode:vertical-rl;
+}
+.scroll-line{
+  width:1px;height:48px;background:rgba(255,255,255,0.3);
+  position:relative;overflow:hidden;
+}
+.scroll-line::after{
+  content:'';position:absolute;top:-100%;left:0;
+  width:1px;height:100%;background:rgba(255,255,255,0.8);
+  animation:scrollLine 2s ease infinite;
+}
+@keyframes scrollLine{0%{top:-100%}100%{top:200%}}
+
+/* ─── TRUST BAR ─────────────────────────────────────────── */
+#trust{
+  background:var(--ocean-deep);
+  padding:20px 48px;
+  display:flex;justify-content:center;gap:48px;flex-wrap:wrap;
+}
+.trust-item{
+  display:flex;align-items:center;gap:10px;
+  font-size:0.8rem;color:rgba(255,255,255,0.8);
+  letter-spacing:0.04em;
+}
+.trust-item svg{width:16px;height:16px;flex-shrink:0;opacity:0.7}
+
+/* ─── SECTION SHARED ─────────────────────────────────────── */
+section{padding:100px 48px}
+.section-label{
+  font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--ocean);margin-bottom:12px;
+}
+.section-title{color:var(--text);margin-bottom:16px}
+.section-lead{
+  font-size:1rem;color:var(--text-mid);line-height:1.75;
+  max-width:560px;font-weight:300;
+}
+
+/* ─── ABOUT / INTRO ──────────────────────────────────────── */
+#about{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:80px;align-items:center;
+  background:var(--sand);
+}
+.about-visual{position:relative}
+.about-img-main{
+  width:100%;aspect-ratio:4/5;object-fit:cover;
+  border-radius:2px;
+}
+.about-img-accent{
+  position:absolute;bottom:-32px;right:-32px;
+  width:55%;aspect-ratio:1;object-fit:cover;
+  border:6px solid var(--sand);
+  border-radius:2px;
+}
+.about-tag{
+  position:absolute;top:24px;left:-24px;
+  background:var(--ocean-deep);color:var(--white);
+  padding:12px 20px;border-radius:2px;
+  font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;
+}
+.about-stats{
+  display:flex;gap:40px;margin-top:40px;
+  padding-top:40px;border-top:1px solid var(--sand-dark);
+}
+.stat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.8rem;font-weight:500;color:var(--ocean);
+  line-height:1;
+}
+.stat-label{font-size:0.75rem;color:var(--text-light);letter-spacing:0.08em;margin-top:4px}
+
+/* ─── ROOMS ──────────────────────────────────────────────── */
+#rooms{background:var(--sand-dark)}
+.rooms-intro{
+  display:flex;justify-content:space-between;align-items:flex-end;
+  margin-bottom:56px;flex-wrap:wrap;gap:24px;
+}
+.rooms-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(300px,1fr));
+  gap:2px;
+}
+.room-card{
+  position:relative;overflow:hidden;
+  background:var(--sand-dark);
+  cursor:pointer;
+}
+.room-card-media{
+  aspect-ratio:4/3;overflow:hidden;
+  background:linear-gradient(135deg,var(--ocean-deep),var(--ocean));
+}
+.room-card-media img,.room-card-media video{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform 0.7s cubic-bezier(0.4,0,0.2,1);
+}
+.room-card:hover .room-card-media img,
+.room-card:hover .room-card-media video{transform:scale(1.06)}
+.room-placeholder{
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:12px;
+  color:rgba(255,255,255,0.5);
+  font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase;
+}
+.room-placeholder svg{width:32px;height:32px;opacity:0.4}
+.room-card-body{padding:24px}
+.room-card-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.4rem;font-weight:500;margin-bottom:6px;
+}
+.room-card-desc{font-size:0.82rem;color:var(--text-mid);line-height:1.6;margin-bottom:16px}
+.room-amenities{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.amenity-pill{
+  font-size:0.7rem;letter-spacing:0.06em;
+  border:1px solid rgba(28,28,26,0.15);
+  padding:4px 10px;border-radius:20px;color:var(--text-mid);
+}
+.room-cta{
+  display:flex;align-items:center;gap:8px;
+  background:var(--wa);color:var(--white);
+  padding:10px 20px;border-radius:2px;
+  font-size:0.8rem;font-weight:500;letter-spacing:0.06em;
+  width:100%;justify-content:center;
+  transition:background var(--transition),transform var(--transition);
+}
+.room-cta:hover{background:#1da851;transform:translateY(-1px)}
+.room-cta svg{width:16px;height:16px}
+.room-badge{
+  position:absolute;top:16px;left:16px;
+  background:var(--ocean-deep);color:var(--white);
+  font-size:0.65rem;letter-spacing:0.12em;text-transform:uppercase;
+  padding:5px 12px;border-radius:2px;
+}
+
+/* ─── GALLERY ────────────────────────────────────────────── */
+#gallery{background:var(--sand);padding:100px 0}
+.gallery-header{padding:0 48px;margin-bottom:48px}
+.gallery-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  grid-template-rows:auto auto;
+  gap:3px;
+}
+.gallery-item{
+  overflow:hidden;position:relative;
+  background:var(--ocean-deep);
+  cursor:pointer;
+}
+.gallery-item:first-child{grid-row:span 2}
+.gallery-item img,.gallery-item video{
+  width:100%;height:100%;object-fit:cover;
+  transition:transform 0.7s ease,filter 0.4s ease;
+  min-height:240px;
+}
+.gallery-item:hover img,.gallery-item:hover video{transform:scale(1.04);filter:brightness(1.05)}
+.gallery-overlay{
+  position:absolute;inset:0;
+  background:rgba(0,0,0,0);
+  transition:background 0.4s ease;
+  display:flex;align-items:center;justify-content:center;
+}
+.gallery-item:hover .gallery-overlay{background:rgba(0,0,0,0.15)}
+.gallery-placeholder{
+  width:100%;min-height:200px;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,var(--ocean-deep) 0%,var(--ocean) 100%);
+}
+.gallery-placeholder svg{width:28px;height:28px;opacity:0.35;color:white}
+/* Add more gallery items button */
+.gallery-more{
+  display:flex;align-items:center;justify-content:center;
+  gap:10px;margin-top:32px;
+  font-size:0.82rem;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--ocean);cursor:pointer;padding:0 48px;
+}
+.gallery-more:hover{color:var(--ocean-deep)}
+
+/* ─── LIGHTBOX ───────────────────────────────────────────── */
+#lightbox{
+  position:fixed;inset:0;z-index:1000;
+  background:rgba(0,0,0,0.95);
+  display:none;align-items:center;justify-content:center;
+  flex-direction:column;
+}
+#lightbox.open{display:flex}
+#lightbox img,#lightbox video{
+  max-width:90vw;max-height:85vh;object-fit:contain;
+  border-radius:2px;
+}
+.lb-close{
+  position:absolute;top:24px;right:32px;
+  color:rgba(255,255,255,0.7);font-size:2rem;
+  cursor:pointer;line-height:1;padding:8px;
+  transition:color 0.2s;
+}
+.lb-close:hover{color:white}
+.lb-nav{
+  display:flex;gap:16px;margin-top:20px;
+}
+.lb-btn{
+  color:rgba(255,255,255,0.6);font-size:1.5rem;
+  cursor:pointer;padding:8px 16px;
+  transition:color 0.2s;background:rgba(255,255,255,0.08);
+  border-radius:2px;
+}
+.lb-btn:hover{color:white;background:rgba(255,255,255,0.15)}
+
+/* ─── EXPERIENCES ────────────────────────────────────────── */
+#experiences{background:var(--ocean-deep);padding:100px 48px}
+#experiences .section-label{color:#7dd4cc}
+#experiences .section-title{color:var(--white)}
+#experiences .section-lead{color:rgba(255,255,255,0.65)}
+.exp-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:2px;margin-top:56px;
+}
+.exp-card{
+  background:rgba(255,255,255,0.06);
+  padding:36px 28px;border-top:2px solid transparent;
+  transition:all var(--transition);cursor:default;
+}
+.exp-card:hover{
+  background:rgba(255,255,255,0.1);
+  border-top-color:var(--ocean-light);
+}
+.exp-icon{
+  width:44px;height:44px;margin-bottom:20px;
+  color:#7dd4cc;
+}
+.exp-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.4rem;color:var(--white);
+  margin-bottom:10px;
+}
+.exp-desc{font-size:0.85rem;color:rgba(255,255,255,0.6);line-height:1.7}
+
+/* ─── HOW TO BOOK ─────────────────────────────────────────── */
+#book{background:var(--sand);padding:100px 48px}
+.book-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:80px;align-items:start;margin-top:56px;
+}
+.book-steps{display:flex;flex-direction:column;gap:0}
+.book-step{
+  display:flex;gap:24px;
+  padding:28px 0;
+  border-bottom:1px solid var(--sand-dark);
+}
+.book-step:first-child{padding-top:0}
+.step-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.4rem;font-weight:500;color:var(--sand-dark);
+  line-height:1;min-width:48px;
+  transition:color var(--transition);
+}
+.book-step:hover .step-num{color:var(--ocean)}
+.step-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.2rem;margin-bottom:6px;
+}
+.step-desc{font-size:0.85rem;color:var(--text-mid);line-height:1.65}
+.book-cta-box{
+  background:var(--ocean-deep);
+  padding:48px 36px;border-radius:2px;
+  position:sticky;top:100px;
+}
+.book-cta-box h3{
+  font-family:'Cormorant Garamond',serif;
+  color:var(--white);font-size:1.8rem;
+  margin-bottom:12px;
+}
+.book-cta-box p{
+  font-size:0.85rem;color:rgba(255,255,255,0.65);
+  line-height:1.65;margin-bottom:28px;
+}
+.book-cta-box .wa-big{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  background:var(--wa);color:var(--white);
+  padding:16px;border-radius:2px;font-size:0.9rem;
+  font-weight:500;letter-spacing:0.04em;
+  transition:background var(--transition),transform var(--transition);
+  width:100%;margin-bottom:16px;
+}
+.book-cta-box .wa-big:hover{background:#1da851;transform:translateY(-2px)}
+.book-cta-box .wa-big svg{width:22px;height:22px}
+.book-cta-note{
+  font-size:0.72rem;color:rgba(255,255,255,0.45);
+  text-align:center;letter-spacing:0.06em;line-height:1.6;
+}
+.contact-details{
+  margin-top:24px;padding-top:24px;
+  border-top:1px solid rgba(255,255,255,0.1);
+  display:flex;flex-direction:column;gap:10px;
+}
+.contact-row{
+  display:flex;align-items:center;gap:10px;
+  font-size:0.82rem;color:rgba(255,255,255,0.6);
+}
+.contact-row svg{width:14px;height:14px;flex-shrink:0;opacity:0.6}
+
+/* ─── REVIEWS ─────────────────────────────────────────────── */
+#reviews{background:var(--sand-dark);padding:100px 48px}
+.reviews-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:2px;margin-top:56px;
+}
+.review-card{
+  background:var(--sand);padding:32px;
+  border-top:2px solid var(--sand-dark);
+  transition:border-color var(--transition);
+}
+.review-card:hover{border-top-color:var(--ocean)}
+.review-stars{color:var(--gold);font-size:0.9rem;letter-spacing:2px;margin-bottom:16px}
+.review-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.15rem;font-style:italic;color:var(--text);
+  line-height:1.65;margin-bottom:20px;
+}
+.review-author{font-size:0.78rem;color:var(--text-light);letter-spacing:0.06em}
+.review-source{font-size:0.7rem;color:var(--text-light);margin-top:4px;opacity:0.7}
+
+/* ─── ISLAND INFO ─────────────────────────────────────────── */
+#island{
+  background:var(--sand);padding:100px 48px;
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:80px;align-items:center;
+}
+.island-content .section-lead{margin-bottom:32px}
+.island-features{display:flex;flex-direction:column;gap:16px}
+.island-feature{
+  display:flex;gap:16px;align-items:flex-start;
+  padding:16px;
+  background:var(--sand-dark);border-radius:2px;
+  transition:background var(--transition);
+}
+.island-feature:hover{background:#e5dfd5}
+.island-feature svg{width:20px;height:20px;color:var(--ocean);flex-shrink:0;margin-top:2px}
+.island-feature h4{font-size:0.9rem;font-weight:500;margin-bottom:3px}
+.island-feature p{font-size:0.82rem;color:var(--text-mid);line-height:1.55}
+.island-visual{position:relative}
+.island-map{
+  width:100%;aspect-ratio:3/4;
+  background:linear-gradient(135deg,#c8e6e8,#a8d4e0);
+  border-radius:2px;overflow:hidden;position:relative;
+}
+
+/* ─── FOOTER ─────────────────────────────────────────────── */
+#footer{
+  background:var(--text);
+  padding:64px 48px 40px;
+}
+.footer-top{
+  display:grid;grid-template-columns:2fr 1fr 1fr;
+  gap:64px;margin-bottom:48px;
+  padding-bottom:48px;
+  border-bottom:1px solid rgba(255,255,255,0.1);
+}
+.footer-brand{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.8rem;color:var(--white);margin-bottom:12px;
+}
+.footer-tagline{
+  font-size:0.82rem;color:rgba(255,255,255,0.45);
+  line-height:1.65;max-width:280px;
+}
+.footer-col h4{
+  font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;
+  color:rgba(255,255,255,0.4);margin-bottom:16px;
+}
+.footer-col a,.footer-col p{
+  display:block;font-size:0.85rem;
+  color:rgba(255,255,255,0.6);margin-bottom:10px;
+  transition:color var(--transition);
+}
+.footer-col a:hover{color:var(--white)}
+.footer-bottom{
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:12px;
+}
+.footer-copy{font-size:0.75rem;color:rgba(255,255,255,0.25);letter-spacing:0.04em}
+.footer-island{
+  font-size:0.75rem;color:rgba(255,255,255,0.25);
+  display:flex;align-items:center;gap:6px;
+}
+
+/* ─── FLOATING WA BUTTON ──────────────────────────────────── */
+#wa-float{
+  position:fixed;bottom:28px;right:28px;z-index:99;
+  background:var(--wa);
+  width:56px;height:56px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 4px 20px rgba(37,211,102,0.4);
+  transition:transform var(--transition),box-shadow var(--transition);
+  animation:pulse 3s ease infinite;
+}
+#wa-float:hover{
+  transform:scale(1.1);
+  box-shadow:0 6px 28px rgba(37,211,102,0.6);
+  animation:none;
+}
+#wa-float svg{width:26px;height:26px;color:white}
+@keyframes pulse{
+  0%,100%{box-shadow:0 4px 20px rgba(37,211,102,0.4)}
+  50%{box-shadow:0 4px 32px rgba(37,211,102,0.65)}
+}
+
+/* ─── ADMIN PANEL ─────────────────────────────────────────── */
+#admin-toggle{
+  position:fixed;bottom:28px;left:28px;z-index:99;
+  background:var(--ocean-deep);color:white;
+  width:44px;height:44px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 2px 12px rgba(0,0,0,0.3);
+  font-size:0.7rem;cursor:pointer;
+  transition:transform var(--transition);
+}
+#admin-toggle:hover{transform:scale(1.08)}
+#admin-toggle svg{width:18px;height:18px}
+#admin-panel{
+  position:fixed;bottom:80px;left:28px;z-index:98;
+  background:var(--text);
+  width:320px;border-radius:4px;
+  padding:24px;
+  box-shadow:0 8px 40px rgba(0,0,0,0.5);
+  display:none;
+  max-height:80vh;overflow-y:auto;
+}
+#admin-panel.open{display:block}
+.admin-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.2rem;color:white;margin-bottom:4px;
+}
+.admin-sub{font-size:0.75rem;color:rgba(255,255,255,0.4);margin-bottom:20px}
+.admin-section{margin-bottom:20px}
+.admin-section-title{
+  font-size:0.68rem;letter-spacing:0.15em;text-transform:uppercase;
+  color:rgba(255,255,255,0.4);margin-bottom:10px;
+}
+.admin-input{
+  width:100%;background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.15);
+  color:white;padding:10px 12px;border-radius:2px;
+  font-family:'DM Sans',sans-serif;font-size:0.85rem;
+  margin-bottom:8px;outline:none;
+  transition:border-color 0.2s;
+}
+.admin-input:focus{border-color:rgba(255,255,255,0.4)}
+.admin-select{
+  width:100%;background:rgba(255,255,255,0.08);
+  border:1px solid rgba(255,255,255,0.15);
+  color:white;padding:10px 12px;border-radius:2px;
+  font-family:'DM Sans',sans-serif;font-size:0.85rem;
+  margin-bottom:8px;outline:none;
+  -webkit-appearance:none;
+}
+.admin-select option{background:#1c1c1a;color:white}
+.admin-btn{
+  width:100%;background:var(--ocean);color:white;
+  padding:10px;border-radius:2px;font-size:0.82rem;
+  font-weight:500;letter-spacing:0.06em;
+  transition:background 0.2s;
+}
+.admin-btn:hover{background:var(--ocean-light)}
+.admin-btn.danger{background:rgba(201,97,74,0.3);color:var(--coral)}
+.admin-btn.danger:hover{background:var(--coral);color:white}
+.file-drop{
+  border:1.5px dashed rgba(255,255,255,0.2);
+  border-radius:2px;padding:20px;text-align:center;
+  color:rgba(255,255,255,0.4);font-size:0.82rem;
+  cursor:pointer;transition:all 0.2s;margin-bottom:8px;
+}
+.file-drop:hover,.file-drop.drag{
+  border-color:var(--ocean);color:var(--ocean-light);
+  background:rgba(26,158,143,0.05);
+}
+.file-drop input{display:none}
+.admin-close{
+  position:absolute;top:16px;right:16px;
+  color:rgba(255,255,255,0.4);font-size:1.2rem;cursor:pointer;
+  width:28px;height:28px;display:flex;align-items:center;justify-content:center;
+  border-radius:50%;transition:all 0.2s;
+}
+.admin-close:hover{background:rgba(255,255,255,0.1);color:white}
+.media-preview-list{
+  display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px;
+}
+.media-preview-item{
+  position:relative;aspect-ratio:1;overflow:hidden;border-radius:2px;
+  background:rgba(255,255,255,0.06);
+}
+.media-preview-item img,.media-preview-item video{
+  width:100%;height:100%;object-fit:cover;
+}
+.media-remove{
+  position:absolute;top:4px;right:4px;
+  background:rgba(0,0,0,0.7);color:white;
+  width:20px;height:20px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:0.75rem;cursor:pointer;
+}
+.admin-toast{
+  position:fixed;top:24px;left:50%;transform:translateX(-50%);
+  background:var(--ocean-deep);color:white;
+  padding:12px 24px;border-radius:2px;font-size:0.85rem;
+  z-index:200;display:none;
+  box-shadow:0 4px 16px rgba(0,0,0,0.3);
+}
+#admin-panel{position:fixed}
+
+/* ─── MOBILE NAV ─────────────────────────────────────────── */
+#mobile-menu{
+  position:fixed;inset:0;z-index:99;
+  background:var(--text);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  gap:32px;
+  transform:translateX(100%);transition:transform 0.4s cubic-bezier(0.4,0,0.2,1);
+}
+#mobile-menu.open{transform:translateX(0)}
+#mobile-menu a{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem;color:rgba(255,255,255,0.8);
+  font-style:italic;
+}
+#mobile-menu a:hover{color:white}
+
+/* ─── ANIMATIONS ─────────────────────────────────────────── */
+.fade-in{opacity:0;transform:translateY(24px);transition:opacity 0.7s ease,transform 0.7s ease}
+.fade-in.visible{opacity:1;transform:translateY(0)}
+
+/* ─── RESPONSIVE ──────────────────────────────────────────── */
+@media(max-width:900px){
+  section{padding:64px 24px}
+  #nav{padding:16px 24px}
+  #nav.scrolled{padding:12px 24px}
+  .hero-content{padding:0 24px 48px}
+  .nav-links{display:none}
+  .hamburger{display:flex}
+  #about,#island{grid-template-columns:1fr;gap:40px}
+  .about-img-accent{display:none}
+  .about-tag{left:0}
+  .book-grid{grid-template-columns:1fr;gap:40px}
+  .book-cta-box{position:static}
+  .exp-grid{grid-template-columns:1fr 1fr}
+  .reviews-grid{grid-template-columns:1fr 1fr}
+  .gallery-grid{grid-template-columns:1fr 1fr}
+  .gallery-item:first-child{grid-row:auto}
+  .footer-top{grid-template-columns:1fr 1fr;gap:32px}
+  #trust{padding:16px 24px;gap:20px}
+  .hero-scroll{display:none}
+}
+@media(max-width:600px){
+  h1{font-size:2.4rem}
+  .exp-grid,.reviews-grid{grid-template-columns:1fr}
+  .gallery-grid{grid-template-columns:1fr}
+  .footer-top{grid-template-columns:1fr}
+  #admin-panel{width:calc(100vw - 40px);left:20px}
+  .rooms-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ─────────────────────────────── -->
+<nav id="nav">
+  <a href="#hero" class="nav-logo">Thoddoo Stay</a>
+  <div class="nav-links">
+    <a href="#rooms">Rooms</a>
+    <a href="#gallery">Gallery</a>
+    <a href="#experiences">Experiences</a>
+    <a href="#book">How to Book</a>
+    <a href="#wa-float" class="nav-wa" onclick="waBook('Enquiry')">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+      Book via WhatsApp
+    </a>
+  </div>
+  <div class="hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Open menu">
+    <span></span><span></span><span></span>
+  </div>
+</nav>
+
+<!-- ── MOBILE MENU ───────────────────── -->
+<div id="mobile-menu">
+  <a href="#rooms" onclick="toggleMenu()">Rooms</a>
+  <a href="#gallery" onclick="toggleMenu()">Gallery</a>
+  <a href="#experiences" onclick="toggleMenu()">Experiences</a>
+  <a href="#book" onclick="toggleMenu()">How to Book</a>
+  <a href="#" onclick="waBook('General enquiry');toggleMenu()">Book via WhatsApp</a>
+</div>
+
+<!-- ── HERO ─────────────────────────────── -->
+<section id="hero">
+  <div class="hero-media" id="hero-media">
+    <!-- Hero media: add your image/video src here -->
+    <div style="width:100%;height:100%;background:linear-gradient(160deg,#063e42 0%,#0b6e72 45%,#1a9e8f 70%,#7ecdc8 100%)"></div>
+  </div>
+  <div class="hero-overlay"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">North Ari Atoll, Maldives</div>
+    <h1>Where the reef<br>meets the <em>shore</em></h1>
+    <p class="hero-sub">Authentic island life on Thoddoo — house reef snorkelling, Maldivian hospitality, and sunsets you'll never forget.</p>
+    <div class="hero-actions">
+      <a class="btn-primary" onclick="waBook('General enquiry — I would like to book a stay at Thoddoo Stay')">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Book via WhatsApp
+      </a>
+      <a href="#rooms" class="btn-ghost">View rooms ↓</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span>Scroll</span>
+  </div>
+</section>
+
+<!-- ── TRUST BAR ──────────────────────── -->
+<div id="trust">
+  <div class="trust-item">
+    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+    No online payment — settle on arrival
+  </div>
+  <div class="trust-item">
+    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+    Reply within 1 hour on WhatsApp
+  </div>
+  <div class="trust-item">
+    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M11.48 3.499a.562.562 0 011.04 0l2.125 5.111a.563.563 0 00.475.345l5.518.442c.499.04.701.663.321.988l-4.204 3.602a.563.563 0 00-.182.557l1.285 5.385a.562.562 0 01-.84.61l-4.725-2.885a.563.563 0 00-.586 0L6.982 20.54a.562.562 0 01-.84-.61l1.285-5.386a.562.562 0 00-.182-.557l-4.204-3.602a.562.562 0 01.321-.988l5.518-.442a.563.563 0 00.475-.345L11.48 3.5z"/></svg>
+    Authentic Maldivian hospitality
+  </div>
+  <div class="trust-item">
+    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+    Thoddoo, North Ari Atoll
+  </div>
+</div>
+
+<!-- ── ABOUT ───────────────────────────── -->
+<section id="about">
+  <div class="about-visual fade-in">
+    <div class="about-tag">Est. Thoddoo Island</div>
+    <div style="width:100%;aspect-ratio:4/5;background:linear-gradient(135deg,#0b6e72,#1a9e8f);border-radius:2px;overflow:hidden;display:flex;align-items:center;justify-content:center" id="about-img-main">
+      <div class="gallery-placeholder" style="min-height:100%">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909"/></svg>
+        <span style="color:rgba(255,255,255,0.4);font-size:0.72rem;letter-spacing:0.1em;text-transform:uppercase">Add photo via admin panel</span>
+      </div>
+    </div>
+  </div>
+  <div class="about-text fade-in">
+    <div class="section-label">Our guesthouse</div>
+    <h2 class="section-title">A home away from the ordinary</h2>
+    <p class="section-lead">Nestled on the island of Thoddoo in North Ari Atoll, our guesthouse offers the real Maldives — away from the resort crowds, close to the reef, and immersed in genuine local culture.</p>
+    <p style="font-size:0.88rem;color:var(--text-mid);line-height:1.75;margin-top:16px">Thoddoo is famous for its vibrant house reef, pristine sandbanks, and the warmth of its people. We've been welcoming guests from around the world, offering comfortable rooms, home-cooked meals, and a genuine island experience that no overwater bungalow can replicate.</p>
+    <div class="about-stats">
+      <div>
+        <div class="stat-num">5 min</div>
+        <div class="stat-label">Walk to the beach</div>
+      </div>
+      <div>
+        <div class="stat-num">4.9★</div>
+        <div class="stat-label">Guest rating</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Local team</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ROOMS ───────────────────────────── -->
+<section id="rooms">
+  <div class="rooms-intro">
+    <div>
+      <div class="section-label">Accommodation</div>
+      <h2 class="section-title">Our rooms</h2>
+    </div>
+    <p style="font-size:0.85rem;color:var(--text-mid);max-width:360px;line-height:1.65">Contact us on WhatsApp for current rates and availability — we reply within the hour.</p>
+  </div>
+  <div class="rooms-grid" id="rooms-grid">
+    <!-- Rooms are rendered by JS from roomsData -->
+  </div>
+</section>
+
+<!-- ── GALLERY ─────────────────────────── -->
+<section id="gallery">
+  <div class="gallery-header">
+    <div class="section-label">Photo & Video</div>
+    <h2 class="section-title">See Thoddoo</h2>
+  </div>
+  <div class="gallery-grid" id="gallery-grid">
+    <!-- Gallery items rendered by JS -->
+  </div>
+  <div class="gallery-more" id="gallery-more" style="display:none" onclick="showAllGallery()">
+    <span>View all photos</span>
+    <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" style="width:16px;height:16px"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+  </div>
+</section>
+
+<!-- ── EXPERIENCES ─────────────────────── -->
+<section id="experiences">
+  <div>
+    <div class="section-label">Island life</div>
+    <h2 class="section-title" style="color:white">What awaits you</h2>
+    <p class="section-lead">Thoddoo is more than a destination — it's an experience. Here's what makes every stay unforgettable.</p>
+  </div>
+  <div class="exp-grid">
+    <div class="exp-card fade-in">
+      <svg class="exp-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 3.75v4.5m0-4.5h4.5m-4.5 0L9 9M3.75 20.25v-4.5m0 4.5h4.5m-4.5 0L9 15M20.25 3.75h-4.5m4.5 0v4.5m0-4.5L15 9m5.25 11.25h-4.5m4.5 0v-4.5m0 4.5L15 15"/></svg>
+      <div class="exp-title">House reef snorkelling</div>
+      <p class="exp-desc">Steps from the beach lies one of the most vibrant house reefs in the Maldives. Turtles, reef sharks, and thousands of fish — all free, no boat needed.</p>
+    </div>
+    <div class="exp-card fade-in">
+      <svg class="exp-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2.25m6.364.386l-1.591 1.591M21 12h-2.25m-.386 6.364l-1.591-1.591M12 18.75V21m-4.773-4.227l-1.591 1.591M5.25 12H3m4.227-4.773L5.636 5.636M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z"/></svg>
+      <div class="exp-title">Private sandbank trips</div>
+      <p class="exp-desc">A short speedboat ride brings you to a pristine sandbank rising from the lagoon. Crystal water, pure white sand, and total solitude.</p>
+    </div>
+    <div class="exp-card fade-in">
+      <svg class="exp-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9-4.03-9-9-9zm0 0c2.486 0 4 2.239 4 5s-1.514 5-4 5-4-2.239-4-5 1.514-5 4-5z"/></svg>
+      <div class="exp-title">Diving excursions</div>
+      <p class="exp-desc">A local dive centre offers guided dives for all levels. Whale sharks, mantas, and wall dives are within reach in North Ari Atoll.</p>
+    </div>
+    <div class="exp-card fade-in">
+      <svg class="exp-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 12l8.954-8.955c.44-.439 1.152-.439 1.591 0L21.75 12M4.5 9.75v10.125c0 .621.504 1.125 1.125 1.125H9.75v-4.875c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125V21h4.125c.621 0 1.125-.504 1.125-1.125V9.75M8.25 21h8.25"/></svg>
+      <div class="exp-title">Watermelon farm visits</div>
+      <p class="exp-desc">Thoddoo is the Maldives' watermelon island. Take a walk through the farms and experience local agriculture in an unexpected corner of paradise.</p>
+    </div>
+    <div class="exp-card fade-in">
+      <svg class="exp-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8.25v-1.5m0 1.5c-1.355 0-2.697.056-4.024.166C6.845 8.51 6 9.473 6 10.608v2.513m6-4.871c1.355 0 2.697.056 4.024.166C17.155 8.51 18 9.473 18 10.608v2.513M15 8.25a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      <div class="exp-title">Local Maldivian food</div>
+      <p class="exp-desc">Fresh seafood, mas huni for breakfast, and home-cooked curries. Eat where the locals eat and taste the real flavours of the Maldives.</p>
+    </div>
+    <div class="exp-card fade-in">
+      <svg class="exp-icon" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.2"><path stroke-linecap="round" stroke-linejoin="round" d="M6.115 5.19l.319 1.913A6 6 0 008.11 10.36L9.75 12l-.387.775c-.217.433-.132.956.21 1.298l1.348 1.348c.21.21.329.497.329.795v1.089c0 .426.24.815.622 1.006l.153.076c.433.217.956.132 1.298-.21l.723-.723a8.7 8.7 0 002.288-4.042 1.087 1.087 0 00-.358-1.099l-1.33-1.108c-.251-.21-.582-.299-.905-.245l-1.17.195a1.125 1.125 0 01-.98-.314l-.295-.295a1.125 1.125 0 010-1.591l.13-.132a1.125 1.125 0 011.3-.21l.603.302a.809.809 0 001.086-1.086L14.25 7.5l1.256-.837a4.5 4.5 0 001.528-1.732l.146-.292M6.115 5.19A9 9 0 1017.18 4.64M6.115 5.19A8.965 8.965 0 0112 3c1.929 0 3.716.607 5.18 1.64"/></svg>
+      <div class="exp-title">Easy access from Malé</div>
+      <p class="exp-desc">Thoddoo is reachable by public ferry from Malé (Hulhumale Ferry Terminal) or by speedboat. We'll send you all the details on booking.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW TO BOOK ──────────────────────── -->
+<section id="book">
+  <div>
+    <div class="section-label">Reservations</div>
+    <h2 class="section-title">How to book your stay</h2>
+    <p class="section-lead">No forms, no credit cards. Just a WhatsApp message — and we'll take care of the rest.</p>
+  </div>
+  <div class="book-grid">
+    <div class="book-steps">
+      <div class="book-step fade-in">
+        <div class="step-num">01</div>
+        <div>
+          <div class="step-title">Browse & choose a room</div>
+          <p class="step-desc">Explore our rooms above. When you find the right one, tap "Enquire on WhatsApp" or send us a message directly.</p>
+        </div>
+      </div>
+      <div class="book-step fade-in">
+        <div class="step-num">02</div>
+        <div>
+          <div class="step-title">Send your dates & details</div>
+          <p class="step-desc">Tell us your check-in and check-out dates, number of guests, and any special requests. We reply within the hour with availability and pricing.</p>
+        </div>
+      </div>
+      <div class="book-step fade-in">
+        <div class="step-num">03</div>
+        <div>
+          <div class="step-title">Confirm your reservation</div>
+          <p class="step-desc">Once you're happy with the details, we confirm your booking via WhatsApp. No deposit required — though it can be arranged if preferred.</p>
+        </div>
+      </div>
+      <div class="book-step fade-in">
+        <div class="step-num">04</div>
+        <div>
+          <div class="step-title">Arrive & settle in</div>
+          <p class="step-desc">We'll send you all travel information 2–3 days before arrival: ferry schedules, check-in time, and a warm welcome note. Payment is on arrival.</p>
+        </div>
+      </div>
+    </div>
+    <div class="book-cta-box fade-in">
+      <h3>Ready to book?</h3>
+      <p>Message us on WhatsApp with your preferred dates and room — we'll get back to you within the hour with everything you need.</p>
+      <a class="wa-big" onclick="waBook('Hi! I would like to enquire about booking a room at Thoddoo Stay. My preferred dates are: [dates]. Number of guests: [number]. Please let me know availability and pricing.')">
+        <svg viewBox="0 0 24 24" fill="currentColor" style="width:22px;height:22px"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        Chat on WhatsApp
+      </a>
+      <p class="book-cta-note">No payment taken online · Prices shared on enquiry · Reply within 1 hour</p>
+      <div class="contact-details">
+        <div class="contact-row">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+          Thoddoo, North Ari Atoll (V. Thoddoo), Maldives
+        </div>
+        <div class="contact-row">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 6.75c0 8.284 6.716 15 15 15h2.25a2.25 2.25 0 002.25-2.25v-1.372c0-.516-.351-.966-.852-1.091l-4.423-1.106c-.44-.11-.902.055-1.173.417l-.97 1.293c-.282.376-.769.542-1.21.38a12.035 12.035 0 01-7.143-7.143c-.162-.441.004-.928.38-1.21l1.293-.97c.363-.271.527-.734.417-1.173L6.963 3.102a1.125 1.125 0 00-1.091-.852H4.5A2.25 2.25 0 002.25 4.5v2.25z"/></svg>
+          +960 745 9473
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── REVIEWS ────────────────────────── -->
+<section id="reviews">
+  <div class="section-label">Guest voices</div>
+  <h2 class="section-title">What our guests say</h2>
+  <div class="reviews-grid">
+    <div class="review-card fade-in">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"Absolutely magical. The house reef is right there — we saw turtles every single morning. The host was incredibly helpful with every excursion. This is the real Maldives."</p>
+      <div class="review-author">Sarah M. — United Kingdom</div>
+      <div class="review-source">April 2025</div>
+    </div>
+    <div class="review-card fade-in">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"We stayed 6 nights and it still wasn't enough. The sandbank trip was the highlight of our whole Maldives trip. Clean rooms, delicious food, genuine hospitality."</p>
+      <div class="review-author">Luca & Maria B. — Italy</div>
+      <div class="review-source">February 2025</div>
+    </div>
+    <div class="review-card fade-in">
+      <div class="review-stars">★★★★★</div>
+      <p class="review-text">"The WhatsApp booking was so easy — sorted in 10 minutes. Arrived to a warm welcome and everything was exactly as described. Perfect value for a stunning island."</p>
+      <div class="review-author">Aisha K. — Germany</div>
+      <div class="review-source">January 2025</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── ISLAND INFO ──────────────────────── -->
+<section id="island">
+  <div class="fade-in">
+    <div class="section-label">Getting here</div>
+    <h2 class="section-title">About Thoddoo</h2>
+    <p class="section-lead">Thoddoo is a local island in North Ari Atoll — vibrant, friendly, and largely undiscovered by mass tourism.</p>
+    <div class="island-features" style="margin-top:32px">
+      <div class="island-feature">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M8.25 18.75a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h6m-9 0H3.375a1.125 1.125 0 01-1.125-1.125V14.25m17.25 4.5a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m3 0h1.125c.621 0 1.129-.504 1.09-1.124a17.902 17.902 0 00-3.213-9.193 2.056 2.056 0 00-1.58-.86H14.25M16.5 18.75h-2.25m0-11.177v-.958c0-.568-.422-1.048-.987-1.106a48.554 48.554 0 00-10.026 0 1.106 1.106 0 00-.987 1.106v7.635m12-6.677v6.677m0 4.5v-4.5m0 0h-12"/></svg>
+        <div>
+          <h4>Ferry from Malé</h4>
+          <p>Public ferry from Hulhumale Ferry Terminal. Schedule and booking details sent on confirmation.</p>
+        </div>
+      </div>
+      <div class="island-feature">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/></svg>
+        <div>
+          <h4>Speedboat transfer</h4>
+          <p>Faster option available. We can arrange a private speedboat transfer from Malé or Velana airport.</p>
+        </div>
+      </div>
+      <div class="island-feature">
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6h4.5m4.5 0a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+        <div>
+          <h4>Check-in & check-out</h4>
+          <p>Check-in from 2:00 PM. Check-out by 11:00 AM. Late check-out available on request.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="island-visual fade-in">
+    <div class="island-map">
+      <svg viewBox="0 0 300 400" width="100%" height="100%" style="position:absolute;inset:0">
+        <defs>
+          <radialGradient id="oceanGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#7ecdc8" stop-opacity="0.6"/>
+            <stop offset="100%" stop-color="#0b6e72" stop-opacity="0.3"/>
+          </radialGradient>
+        </defs>
+        <rect width="300" height="400" fill="url(#oceanGrad)"/>
+        <!-- Simplified island shapes in the region -->
+        <ellipse cx="150" cy="200" rx="60" ry="35" fill="#e8d5a3" opacity="0.9"/>
+        <ellipse cx="150" cy="200" rx="45" ry="25" fill="#c8b87a" opacity="0.6"/>
+        <text x="150" y="196" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="13" fill="#5a3e1b" font-weight="500">Thoddoo</text>
+        <text x="150" y="214" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="9" fill="#9a7a4a" letter-spacing="1">North Ari Atoll</text>
+        <!-- Reef indicator -->
+        <ellipse cx="150" cy="200" rx="76" ry="46" fill="none" stroke="rgba(10,110,114,0.35)" stroke-width="1.5" stroke-dasharray="4 3"/>
+        <text x="222" y="178" font-family="DM Sans,sans-serif" font-size="8" fill="rgba(10,110,114,0.7)" letter-spacing="0.5">House reef</text>
+        <!-- Compass -->
+        <g transform="translate(252,340)">
+          <circle cx="0" cy="0" r="14" fill="rgba(255,255,255,0.2)" stroke="rgba(255,255,255,0.4)" stroke-width="0.5"/>
+          <text x="0" y="-6" text-anchor="middle" font-family="DM Sans,sans-serif" font-size="7" fill="rgba(255,255,255,0.7)">N</text>
+          <line x1="0" y1="-12" x2="0" y2="12" stroke="rgba(255,255,255,0.5)" stroke-width="0.5"/>
+          <line x1="-12" y1="0" x2="12" y2="0" stroke="rgba(255,255,255,0.5)" stroke-width="0.5"/>
+        </g>
+      </svg>
+    </div>
+    <div style="margin-top:16px;padding:20px;background:var(--sand-dark);border-radius:2px">
+      <p style="font-size:0.82rem;color:var(--text-mid);line-height:1.65">
+        <strong style="color:var(--text)">GPS coordinates:</strong> 4°0'N 72°59'E<br>
+        <strong style="color:var(--text)">Nearest airport:</strong> Velana International, Malé<br>
+        <strong style="color:var(--text)">Ferry duration:</strong> ~3–4 hours (public ferry)
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ──────────────────────────── -->
+<footer id="footer">
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">Thoddoo Stay</div>
+      <p class="footer-tagline">Authentic Maldivian hospitality on the island of Thoddoo, North Ari Atoll. No resort markup — just the real thing.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Navigate</h4>
+      <a href="#rooms">Our rooms</a>
+      <a href="#gallery">Gallery</a>
+      <a href="#experiences">Experiences</a>
+      <a href="#book">How to book</a>
+      <a href="#reviews">Reviews</a>
+    </div>
+    <div class="footer-col">
+      <h4>Contact</h4>
+      <a onclick="waBook('Hi, I have a question about Thoddoo Stay')">WhatsApp: +960 745 9473</a>
+      <p>Thoddoo Island</p>
+      <p>North Ari Atoll (V. Thoddoo)</p>
+      <p>Republic of Maldives</p>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Thoddoo Stay. All rights reserved.</p>
+    <div class="footer-island">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" style="width:12px;height:12px"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/></svg>
+      Made with love on Thoddoo island
+    </div>
+  </div>
+</footer>
+
+<!-- ── FLOATING WA ─────────────────────── -->
+<a id="wa-float" onclick="waBook('Hi! I would like to enquire about booking a room at Thoddoo Stay.')" title="Book via WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+</a>
+
+<!-- ── ADMIN TOGGLE ─────────────────────── -->
+<button id="admin-toggle" onclick="toggleAdmin()" title="Admin panel — manage photos">
+  <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5"><path stroke-linecap="round" stroke-linejoin="round" d="M10.5 6h9.75M10.5 6a1.5 1.5 0 11-3 0m3 0a1.5 1.5 0 10-3 0M3.75 6H7.5m3 12h9.75m-9.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-3.75 0H7.5m9-6h3.75m-3.75 0a1.5 1.5 0 01-3 0m3 0a1.5 1.5 0 00-3 0m-9.75 0h9.75"/></svg>
+</button>
+
+<!-- ── ADMIN PANEL ─────────────────────── -->
+<div id="admin-panel" style="position:fixed">
+  <span class="admin-close" onclick="toggleAdmin()">×</span>
+  <div class="admin-title">Admin panel</div>
+  <div class="admin-sub">Add photos, videos & manage rooms</div>
+
+  <div class="admin-section">
+    <div class="admin-section-title">Hero background</div>
+    <div class="file-drop" onclick="document.getElementById('hero-upload').click()" id="hero-drop">
+      <input type="file" id="hero-upload" accept="image/*,video/*" onchange="handleHeroMedia(this)"/>
+      Click to upload hero image or video
+    </div>
+  </div>
+
+  <div class="admin-section">
+    <div class="admin-section-title">Gallery photos & videos</div>
+    <div class="file-drop" onclick="document.getElementById('gallery-upload').click()" id="gallery-drop">
+      <input type="file" id="gallery-upload" accept="image/*,video/*" multiple onchange="handleGalleryUpload(this)"/>
+      Click to add photos/videos to gallery
+    </div>
+    <div class="media-preview-list" id="gallery-preview"></div>
+  </div>
+
+  <div class="admin-section">
+    <div class="admin-section-title">Add / edit a room</div>
+    <input class="admin-input" id="room-name" placeholder="Room name (e.g. Sea View Double)"/>
+    <input class="admin-input" id="room-desc" placeholder="Short description"/>
+    <input class="admin-input" id="room-amenities" placeholder="Amenities (comma separated — A/C, WiFi, Sea view)"/>
+    <select class="admin-select" id="room-badge">
+      <option value="">No badge</option>
+      <option value="Most popular">Most popular</option>
+      <option value="New">New</option>
+      <option value="Best value">Best value</option>
+      <option value="Family friendly">Family friendly</option>
+    </select>
+    <div class="file-drop" onclick="document.getElementById('room-upload').click()">
+      <input type="file" id="room-upload" accept="image/*,video/*" onchange="handleRoomMedia(this)"/>
+      <span id="room-media-label">Click to add room photo/video</span>
+    </div>
+    <button class="admin-btn" onclick="addRoom()">Add room</button>
+  </div>
+
+  <div class="admin-section" id="rooms-list-section">
+    <div class="admin-section-title">Manage rooms</div>
+    <div id="admin-rooms-list"></div>
+  </div>
+</div>
+
+<!-- ── LIGHTBOX ────────────────────────── -->
+<div id="lightbox">
+  <span class="lb-close" onclick="closeLightbox()">×</span>
+  <img id="lb-img" src="" alt="" style="display:none"/>
+  <video id="lb-vid" controls style="display:none;max-width:90vw;max-height:85vh"></video>
+  <div class="lb-nav">
+    <div class="lb-btn" onclick="lbPrev()">&#8592;</div>
+    <div class="lb-btn" onclick="lbNext()">&#8594;</div>
+  </div>
+</div>
+
+<!-- ── TOAST ───────────────────────────── -->
+<div class="admin-toast" id="toast"></div>
+
+<script>
+// ── WHATSAPP ─────────────────────────────────
+const WA_NUMBER = '9607459473';
+function waBook(msg){
+  const url = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+  window.open(url,'_blank');
+}
+
+// ── NAV SCROLL ───────────────────────────────
+window.addEventListener('scroll',()=>{
+  document.getElementById('nav').classList.toggle('scrolled',window.scrollY>60);
+});
+
+// ── MOBILE MENU ──────────────────────────────
+function toggleMenu(){
+  document.getElementById('mobile-menu').classList.toggle('open');
+}
+
+// ── FADE IN ON SCROLL ────────────────────────
+const obs = new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible')}});
+},{threshold:0.1,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.fade-in').forEach(el=>obs.observe(el));
+
+// ── ROOMS DATA (stored in localStorage) ─────
+function getRooms(){
+  try{return JSON.parse(localStorage.getItem('ts_rooms')||'[]')}catch{return[]}
+}
+function saveRooms(rooms){localStorage.setItem('ts_rooms',JSON.stringify(rooms))}
+
+function renderRooms(){
+  const grid = document.getElementById('rooms-grid');
+  const rooms = getRooms();
+  if(!rooms.length){
+    grid.innerHTML = `<div style="grid-column:1/-1;padding:48px;text-align:center;color:var(--text-light)">
+      <p style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;margin-bottom:8px">No rooms added yet</p>
+      <p style="font-size:0.85rem">Open the admin panel (bottom-left ⚙) to add your rooms.</p>
+    </div>`;
+    return;
+  }
+  grid.innerHTML = rooms.map((r,i)=>`
+    <div class="room-card fade-in">
+      ${r.badge?`<div class="room-badge">${r.badge}</div>`:''}
+      <div class="room-card-media">
+        ${r.media && r.mediaType==='video'
+          ?`<video src="${r.media}" muted autoplay loop playsinline></video>`
+          :r.media
+            ?`<img src="${r.media}" alt="${r.name}" loading="lazy"/>`
+            :`<div class="room-placeholder">
+                <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909"/></svg>
+                <span>Add photo via admin</span>
+              </div>`
+        }
+      </div>
+      <div class="room-card-body">
+        <div class="room-card-name">${r.name}</div>
+        <div class="room-card-desc">${r.desc}</div>
+        <div class="room-amenities">${(r.amenities||[]).map(a=>`<span class="amenity-pill">${a.trim()}</span>`).join('')}</div>
+        <a class="room-cta" onclick="waBook('Hi! I am interested in booking the ${r.name} at Thoddoo Stay. My preferred dates are: [dates]. Number of guests: [number]. Please share availability and pricing.')">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+          Enquire on WhatsApp
+        </a>
+      </div>
+    </div>
+  `).join('');
+  document.querySelectorAll('#rooms-grid .fade-in').forEach(el=>obs.observe(el));
+}
+
+function renderAdminRoomsList(){
+  const rooms = getRooms();
+  const el = document.getElementById('admin-rooms-list');
+  if(!rooms.length){el.innerHTML='<p style="font-size:0.78rem;color:rgba(255,255,255,0.3)">No rooms yet.</p>';return;}
+  el.innerHTML = rooms.map((r,i)=>`
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.07)">
+      <span style="font-size:0.82rem;color:rgba(255,255,255,0.7)">${r.name}</span>
+      <button class="admin-btn danger" style="width:auto;padding:4px 12px;font-size:0.72rem" onclick="removeRoom(${i})">Remove</button>
+    </div>
+  `).join('');
+}
+
+// ── ROOM ADD ─────────────────────────────────
+let pendingRoomMedia = null, pendingRoomMediaType = null;
+function handleRoomMedia(input){
+  const f = input.files[0]; if(!f)return;
+  const reader = new FileReader();
+  reader.onload = e=>{
+    pendingRoomMedia = e.target.result;
+    pendingRoomMediaType = f.type.startsWith('video')?'video':'image';
+    document.getElementById('room-media-label').textContent = '✓ '+f.name;
+  };
+  reader.readAsDataURL(f);
+}
+function addRoom(){
+  const name = document.getElementById('room-name').value.trim();
+  const desc = document.getElementById('room-desc').value.trim();
+  const amenStr = document.getElementById('room-amenities').value.trim();
+  const badge = document.getElementById('room-badge').value;
+  if(!name){showToast('Please enter a room name');return;}
+  const rooms = getRooms();
+  rooms.push({name,desc,amenities:amenStr?amenStr.split(','):[],badge,media:pendingRoomMedia,mediaType:pendingRoomMediaType});
+  saveRooms(rooms);
+  renderRooms();renderAdminRoomsList();
+  document.getElementById('room-name').value='';
+  document.getElementById('room-desc').value='';
+  document.getElementById('room-amenities').value='';
+  document.getElementById('room-badge').value='';
+  document.getElementById('room-media-label').textContent='Click to add room photo/video';
+  document.getElementById('room-upload').value='';
+  pendingRoomMedia=null;pendingRoomMediaType=null;
+  showToast('Room added ✓');
+}
+function removeRoom(i){
+  const rooms = getRooms();rooms.splice(i,1);saveRooms(rooms);
+  renderRooms();renderAdminRoomsList();showToast('Room removed');
+}
+
+// ── GALLERY DATA ─────────────────────────────
+function getGalleryItems(){
+  try{return JSON.parse(localStorage.getItem('ts_gallery')||'[]')}catch{return[]}
+}
+function saveGalleryItems(items){localStorage.setItem('ts_gallery',JSON.stringify(items))}
+
+function renderGallery(){
+  const grid = document.getElementById('gallery-grid');
+  const items = getGalleryItems();
+  if(!items.length){
+    grid.innerHTML=`
+      <div class="gallery-item" style="grid-column:1/-1;min-height:320px">
+        <div class="gallery-placeholder" style="min-height:320px">
+          <svg fill="none" viewBox="0 0 24 24" stroke="white" stroke-width="1" style="width:40px;height:40px;opacity:0.3"><path stroke-linecap="round" stroke-linejoin="round" d="M2.25 15.75l5.159-5.159a2.25 2.25 0 013.182 0l5.159 5.159m-1.5-1.5l1.409-1.409a2.25 2.25 0 013.182 0l2.909 2.909m-18 3.75h16.5a1.5 1.5 0 001.5-1.5V6a1.5 1.5 0 00-1.5-1.5H3.75A1.5 1.5 0 002.25 6v12a1.5 1.5 0 001.5 1.5zm10.5-11.25h.008v.008h-.008V8.25zm.375 0a.375.375 0 11-.75 0 .375.375 0 01.75 0z"/></svg>
+          <span style="color:rgba(255,255,255,0.3);font-size:0.75rem;letter-spacing:0.1em;text-transform:uppercase">Add photos via the admin panel</span>
+        </div>
+      </div>`;
+    document.getElementById('gallery-more').style.display='none';
+    return;
+  }
+  const show = items.slice(0,5);
+  grid.innerHTML = show.map((item,i)=>`
+    <div class="gallery-item${i===0?' ':''}">
+      ${item.type==='video'
+        ?`<video src="${item.src}" muted autoplay loop playsinline style="width:100%;height:100%;object-fit:cover;min-height:240px"></video>`
+        :`<img src="${item.src}" alt="Thoddoo Stay" loading="lazy" style="min-height:240px"/>`}
+      <div class="gallery-overlay" onclick="openLightbox(${i})"></div>
+    </div>
+  `).join('');
+  document.getElementById('gallery-more').style.display=items.length>5?'flex':'none';
+}
+
+function showAllGallery(){
+  const grid = document.getElementById('gallery-grid');
+  const items = getGalleryItems();
+  grid.style.gridTemplateColumns='repeat(3,1fr)';
+  grid.innerHTML = items.map((item,i)=>`
+    <div class="gallery-item">
+      ${item.type==='video'
+        ?`<video src="${item.src}" muted autoplay loop playsinline style="width:100%;height:100%;object-fit:cover;min-height:200px"></video>`
+        :`<img src="${item.src}" alt="Thoddoo Stay" loading="lazy" style="min-height:200px"/>`}
+      <div class="gallery-overlay" onclick="openLightbox(${i})"></div>
+    </div>
+  `).join('');
+  document.getElementById('gallery-more').style.display='none';
+}
+
+function handleGalleryUpload(input){
+  const files = Array.from(input.files);
+  const items = getGalleryItems();
+  let loaded=0;
+  files.forEach(f=>{
+    const reader=new FileReader();
+    reader.onload=e=>{
+      items.push({src:e.target.result,type:f.type.startsWith('video')?'video':'image'});
+      loaded++;
+      if(loaded===files.length){saveGalleryItems(items);renderGallery();renderGalleryPreview();showToast(files.length+' item(s) added to gallery ✓');}
+    };
+    reader.readAsDataURL(f);
+  });
+  input.value='';
+}
+
+function renderGalleryPreview(){
+  const items = getGalleryItems();
+  const preview = document.getElementById('gallery-preview');
+  preview.innerHTML = items.map((item,i)=>`
+    <div class="media-preview-item">
+      ${item.type==='video'
+        ?`<video src="${item.src}" muted style="width:100%;height:100%;object-fit:cover"></video>`
+        :`<img src="${item.src}" alt=""/>`}
+      <div class="media-remove" onclick="removeGalleryItem(${i})">×</div>
+    </div>
+  `).join('');
+}
+
+function removeGalleryItem(i){
+  const items=getGalleryItems();items.splice(i,1);saveGalleryItems(items);
+  renderGallery();renderGalleryPreview();showToast('Item removed');
+}
+
+// ── HERO MEDIA ───────────────────────────────
+function handleHeroMedia(input){
+  const f=input.files[0];if(!f)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    localStorage.setItem('ts_hero',JSON.stringify({src:e.target.result,type:f.type.startsWith('video')?'video':'image'}));
+    applyHeroMedia();showToast('Hero updated ✓');
+  };
+  reader.readAsDataURL(f);
+  input.value='';
+}
+function applyHeroMedia(){
+  try{
+    const data=JSON.parse(localStorage.getItem('ts_hero'));
+    if(!data)return;
+    const media=document.getElementById('hero-media');
+    if(data.type==='video'){
+      media.innerHTML=`<video src="${data.src}" autoplay muted loop playsinline style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0"></video>`;
+    } else {
+      media.innerHTML=`<img src="${data.src}" alt="Thoddoo Stay" style="width:100%;height:100%;object-fit:cover;position:absolute;inset:0"/>`;
+    }
+  }catch{}
+}
+
+// ── LIGHTBOX ─────────────────────────────────
+let lbIndex=0;
+function openLightbox(i){
+  const items=getGalleryItems();
+  if(!items.length)return;
+  lbIndex=i;
+  const item=items[i];
+  const img=document.getElementById('lb-img');
+  const vid=document.getElementById('lb-vid');
+  if(item.type==='video'){img.style.display='none';vid.style.display='block';vid.src=item.src;}
+  else{vid.style.display='none';vid.src='';img.style.display='block';img.src=item.src;}
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function closeLightbox(){
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow='';
+  document.getElementById('lb-vid').pause();
+}
+function lbNext(){const items=getGalleryItems();if(!items.length)return;openLightbox((lbIndex+1)%items.length);}
+function lbPrev(){const items=getGalleryItems();if(!items.length)return;openLightbox((lbIndex-1+items.length)%items.length);}
+document.getElementById('lightbox').addEventListener('click',e=>{if(e.target===document.getElementById('lightbox'))closeLightbox();});
+document.addEventListener('keydown',e=>{
+  if(!document.getElementById('lightbox').classList.contains('open'))return;
+  if(e.key==='Escape')closeLightbox();
+  if(e.key==='ArrowRight')lbNext();
+  if(e.key==='ArrowLeft')lbPrev();
+});
+
+// ── ADMIN PANEL ──────────────────────────────
+function toggleAdmin(){document.getElementById('admin-panel').classList.toggle('open');}
+
+// ── TOAST ────────────────────────────────────
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.style.display='block';
+  clearTimeout(t._timeout);
+  t._timeout=setTimeout(()=>{t.style.display='none';},2800);
+}
+
+// ── DRAG DROP ────────────────────────────────
+['hero-drop','gallery-drop'].forEach(id=>{
+  const el=document.getElementById(id);if(!el)return;
+  el.addEventListener('dragover',e=>{e.preventDefault();el.classList.add('drag');});
+  el.addEventListener('dragleave',()=>el.classList.remove('drag'));
+  el.addEventListener('drop',e=>{
+    e.preventDefault();el.classList.remove('drag');
+    if(id==='hero-drop'){const dt={files:e.dataTransfer.files};handleHeroMedia(dt);}
+    else{handleGalleryUpload({files:e.dataTransfer.files});}
+  });
+});
+
+// ── INIT ─────────────────────────────────────
+applyHeroMedia();
+renderRooms();
+renderGallery();
+renderGalleryPreview();
+renderAdminRoomsList();
+</script>
+</body>
+</html>
